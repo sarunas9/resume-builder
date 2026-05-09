@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Resume {
+  id        String   @id @default(cuid())
+  title     String
+  data      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  isReference Boolean @default(false)
+}
+
+model CoverLetter {
+  id            String   @id @default(cuid())
+  title         String
+  content       String   @default("")
+  jobTitle      String   @default("")
+  jobDescription String  @default("")
+  resumeId      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
